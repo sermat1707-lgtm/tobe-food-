@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coal: #17110d;
+  --color-coal-soft: #2b201a;
+  --color-flame: #ff6a13;
+  --color-ember: #c2410c;
+  --color-butter: #ffc53d;
+  --color-cream: #fff6ec;
+  --color-smoke: #6d625b;
+  --font-display: "Dela Gothic One", system-ui, sans-serif;
+  --font-sans: "Golos Text Variable", system-ui, sans-serif;
+  --animate-pop: pop 0.25s ease-out;
+  --animate-slide: slide 0.25s ease-out;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+}
+@keyframes slide {
+  from { transform: translateX(100%); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-coal antialiased; }
+  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-flame); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition active:scale-95 disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn-flame { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition active:scale-95 disabled:opacity-50 bg-flame text-coal hover:bg-butter; }
+  .btn-dark { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition active:scale-95 disabled:opacity-50 bg-coal text-white hover:bg-coal-soft; }
+  .btn-line { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition active:scale-95 disabled:opacity-50 border-2 border-current hover:bg-coal hover:text-white; }
+  /* 16px в полях, чтобы iPhone не увеличивал страницу */
+  .field { @apply min-h-12 w-full rounded-xl border-2 border-coal/10 bg-white px-4 py-2 text-base text-coal outline-none focus:border-flame; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .title { @apply text-2xl sm:text-4xl; }
+  /* Чековая лента: сумма заказа выглядит как кухонный чек */
+  .receipt { @apply relative bg-cream px-5 pt-5 pb-7; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
